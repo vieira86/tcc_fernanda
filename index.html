@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moléculas do cacau contra doenças tropicais — TCC · Fernanda Mikaelly Silverio da Silva</title>
+<meta name="description" content="Apresentação de defesa: estudo in silico de docagem molecular de moléculas dos exsudatos do cacau frente a alvos de oito doenças tropicais.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<header>
+  <a class="logo" href="#">Fernanda<span>·</span>TCC<small>Docagem molecular · Cacau &amp; doenças tropicais</small></a>
+  <div class="head-right"><b>IFRO</b> · Ji-Paraná · 2026</div>
+</header>
+
+<main id="view-apresentacao" class="view active">
+  <div class="deck-wrap">
+    <div class="deck" id="deck" tabindex="0" aria-label="Apresentação — clique para avançar">
+
+<!-- 1 CAPA -->
+<section class="slide dense" data-title="Capa">
+  <div class="cols w6040">
+    <div>
+      <div class="kicker">IFRO · Campus Ji-Paraná · Licenciatura em Química</div>
+      <h1>Cacau contra doenças tropicais: <span class="grad">descobrindo novos inibidores</span> com quimioinformática e modelagem molecular</h1>
+      <p class="lead">Um estudo <i>in silico</i> de docagem molecular com 11 moléculas dos exsudatos da fermentação do cacau frente a 8 alvos proteicos.</p>
+      <div class="author frag">
+        <img src="img/fernanda.png" alt="Fernanda Mikaelly Silverio da Silva">
+        <div class="who">
+          <b>Fernanda Mikaelly Silverio da Silva</b>
+          <span>Autora · Licenciatura em Química · IFRO</span>
+        </div>
+      </div>
+      <p class="muted frag" style="margin-top:1em; font-size:.95em">Orientador: Prof. Dr. Rafael Vieira · IFRO, Campus Ji-Paraná</p>
+      <p class="muted frag" style="margin-top:.3em; font-size:.95em">Coorientadora: Prof.ª Dra. Kally Alves de Sousa · IFRO, Campus Guajará-Mirim</p>
+      <p class="muted frag" style="margin-top:.5em; font-size:.9em">Ji-Paraná · Dezembro de 2026</p>
+    </div>
+    <div class="hide-mobile"><svg viewBox="0 0 400 400" class="dock-svg float" aria-label="Fruto do cacau aberto revelando uma estrutura molecular, com órbitas ao redor">
+  <defs>
+    <linearGradient id="pod" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0a04b"/><stop offset=".55" stop-color="#d4761f"/><stop offset="1" stop-color="#9c4a10"/>
+    </linearGradient>
+    <linearGradient id="podIn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2234"/><stop offset="1" stop-color="#0d1220"/>
+    </linearGradient>
+    <linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#22d3c7"/></linearGradient>
+    <radialGradient id="gB"><stop offset="0" stop-color="#7c5cff" stop-opacity=".5"/><stop offset="1" stop-color="#7c5cff" stop-opacity="0"/></radialGradient>
+    <clipPath id="cut"><path d="M200,56 C250,82 286,152 280,226 C274,298 238,346 200,360 L200,56 Z"/></clipPath>
+  </defs>
+
+  <circle cx="200" cy="205" r="190" fill="url(#gB)"/>
+
+  <!-- órbitas: a parte "computacional" -->
+  <g class="orbit">
+    <ellipse cx="200" cy="205" rx="175" ry="62" fill="none" stroke="#4f8cff" stroke-opacity=".32" stroke-width="1.5"/>
+    <ellipse cx="200" cy="205" rx="175" ry="62" fill="none" stroke="#22d3c7" stroke-opacity=".28" stroke-width="1.5" transform="rotate(60 200 205)"/>
+    <ellipse cx="200" cy="205" rx="175" ry="62" fill="none" stroke="#7c5cff" stroke-opacity=".3" stroke-width="1.5" transform="rotate(120 200 205)"/>
+    <circle cx="375" cy="205" r="6.5" fill="#22d3c7"/><circle cx="113" cy="56" r="5.5" fill="#4f8cff"/><circle cx="287" cy="354" r="5.5" fill="#b7a8ff"/>
+  </g>
+
+  <!-- cabinho -->
+  <path d="M200,62 C196,46 190,36 178,28" fill="none" stroke="#4ade80" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- metade fechada do fruto -->
+  <path d="M200,56 C150,82 114,152 120,226 C126,298 162,346 200,360 C238,346 274,298 280,226 C286,152 250,82 200,56 Z"
+        fill="url(#pod)" stroke="#f3b267" stroke-opacity=".55" stroke-width="2.5"/>
+  <!-- gomos -->
+  <g fill="none" stroke="#7a3a0c" stroke-opacity=".40" stroke-width="2.5" stroke-linecap="round">
+    <path d="M200,60 C174,120 170,252 200,356"/>
+    <path d="M156,74 C136,140 136,258 160,334"/>
+    <path d="M244,74 C264,140 264,258 240,334"/>
+  </g>
+
+  <!-- metade aberta: interior escuro + molécula -->
+  <g clip-path="url(#cut)">
+    <path d="M200,56 C250,82 286,152 280,226 C274,298 238,346 200,360 L200,56 Z" fill="url(#podIn)"/>
+    <path d="M200,56 C250,82 286,152 280,226 C274,298 238,346 200,360" fill="none" stroke="#f3b267" stroke-opacity=".5" stroke-width="2.5"/>
+    <!-- anéis aromáticos, no lugar das amêndoas -->
+    <g stroke="url(#gA)" stroke-width="4.5" fill="none" stroke-linejoin="round">
+      <polygon points="226,136 256,153 256,187 226,204 196,187 196,153"/>
+      <circle cx="226" cy="170" r="13" stroke-width="3" stroke-opacity=".75"/>
+      <polygon points="236,240 262,255 262,285 236,300 210,285 210,255"/>
+      <line x1="256" y1="187" x2="262" y2="255"/>
+      <line x1="196" y1="187" x2="210" y2="255"/>
+    </g>
+    <circle class="pulse" cx="266" cy="126" r="7" fill="#22d3c7"/>
+    <circle class="pulse" cx="216" cy="320" r="6" fill="#4f8cff"/>
+    <circle cx="274" cy="212" r="5" fill="#ff8a8a"/>
+  </g>
+
+  <!-- ligante entrando: a ideia da docagem -->
+  <g stroke="#22d3c7" stroke-width="3" fill="none" stroke-dasharray="5 6" opacity=".85">
+    <path d="M332,100 C306,124 292,142 280,166"/>
+  </g>
+  <g transform="translate(342,86)">
+    <polygon points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8" fill="rgba(34,211,199,.14)" stroke="#22d3c7" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="5" fill="#22d3c7" fill-opacity=".8"/>
+  </g>
+
+  <!-- marcas de "medida": o lado computacional -->
+  <g fill="#4f8cff" fill-opacity=".40">
+    <circle cx="60" cy="112" r="2.8"/><circle cx="74" cy="112" r="2.8"/><circle cx="88" cy="112" r="2.8"/>
+    <circle cx="60" cy="126" r="2.8"/><circle cx="74" cy="126" r="2.8"/><circle cx="88" cy="126" r="2.8"/>
+    <circle cx="60" cy="140" r="2.8"/><circle cx="74" cy="140" r="2.8"/><circle cx="88" cy="140" r="2.8"/>
+  </g>
+  <g fill="#22d3c7" fill-opacity=".35">
+    <circle cx="62" cy="302" r="2.8"/><circle cx="76" cy="302" r="2.8"/>
+    <circle cx="62" cy="316" r="2.8"/><circle cx="76" cy="316" r="2.8"/>
+  </g>
+</svg></div>
+  </div>
+</section>
+
+<!-- 2 SUMÁRIO -->
+<section class="slide" data-title="Sumário">
+  <div class="kicker">Roteiro</div>
+  <h2>Estrutura da <span class="grad">apresentação</span></h2>
+  <div class="cols-4" style="margin-top:.9em">
+    <div class="tile frag"><div class="ico">1</div><h4>Contexto</h4><p>As doenças, a lacuna terapêutica e a pergunta de pesquisa.</p></div>
+    <div class="tile frag"><div class="ico">2</div><h4>Objetivos</h4><p>Objetivo geral e os oito objetivos específicos.</p></div>
+    <div class="tile frag"><div class="ico">3</div><h4>Referencial teórico</h4><p>O cacau como fonte de metabólitos e a docagem molecular.</p></div>
+    <div class="tile frag"><div class="ico">4</div><h4>Metodologia</h4><p>Moléculas, alvos, preparo e protocolo de docagem.</p></div>
+  </div>
+  <div class="cols-4" style="margin-top:.9em">
+    <div class="tile frag"><div class="ico">5</div><h4>Resultados e discussão</h4><p>Os 88 ensaios, a comparação com as referências e os destaques.</p></div>
+    <div class="tile frag"><div class="ico">6</div><h4>Limitações</h4><p>O que o estudo não demonstra.</p></div>
+    <div class="tile frag"><div class="ico">7</div><h4>Considerações finais</h4><p>Conclusões e perspectivas.</p></div>
+    <div class="tile frag"><div class="ico">8</div><h4>Agradecimentos</h4><p>E as referências, ao pé de cada slide.</p></div>
+  </div>
+</section>
+
+<!-- 2 PROBLEMA -->
+<section class="slide" data-title="O problema">
+  <div class="kicker">Introdução</div>
+  <h2>Doenças que atingem milhões <span class="grad">e quase não atraem investimento</span></h2>
+  <div class="cols-3" style="margin-top:1em">
+    <div class="tile frag zoom"><div class="big-num hl">20 mi</div><p>de crianças de 0 a 14 anos acometidas por doenças tropicais negligenciadas no Brasil entre 2010 e 2023</p></div>
+    <div class="tile frag zoom"><div class="big-num hl2">+135%</div><p>de aumento nas notificações de dengue no Tocantins entre 2021 e 2022</p></div>
+    <div class="tile frag zoom"><div class="big-num hl3">8</div><p>doenças investigadas neste trabalho, todas presentes no Brasil</p></div>
+  </div>
+  <p class="frag" style="margin-top:1.4em; font-size:1.25em">São doenças de <b class="hl">populações pobres</b>: pouco retorno comercial, pouca pesquisa, poucos fármacos novos.</p>
+
+  <div class="refs">Fontes: Lindoso; Lindoso (2009); Savedra <i>et al.</i> (2025); Lima <i>et al.</i> (2026).</div>
+</section>
+
+<!-- 3 LACUNA -->
+<section class="slide" data-title="A lacuna">
+  <div class="cols">
+    <div>
+      <div class="kicker">A lacuna terapêutica</div>
+      <h2>Para quatro delas, <span class="grad">não existe antiviral específico</span></h2>
+      <ul>
+        <li class="frag">Dengue, zika, chikungunya e febre amarela: o tratamento é apenas <b>de suporte</b>.</li>
+        <li class="frag">Chagas e leishmaniose dependem de fármacos <b class="hl">antigos e tóxicos</b>.</li>
+        <li class="frag">Na malária, a <b class="hl">resistência</b> pressiona por novos alvos.</li>
+        <li class="frag">Descobrir um fármaco custa <b>bilhões</b> e leva <b>10 a 15 anos</b>.</li>
+      </ul>
+      <p class="frag" style="margin-top:1.1em">E se começássemos buscando no que já existe por aqui?</p>
+    </div>
+    <div class="tile frag">
+      <p class="small muted" style="margin-bottom:.5em">Situação terapêutica dos alvos estudados</p>
+      <div class="scale-row"><span>Antiviral específico</span><div class="scale-bar" style="--w:0%;background:var(--d-warm)"></div><span class="v" style="color:var(--d-warm)">0 / 4</span></div>
+      <div class="scale-row"><span>Fármacos antigos</span><div class="scale-bar" style="--w:70%;background:var(--warm)"></div><span class="v" style="color:var(--warm)">2</span></div>
+      <div class="scale-row"><span>Resistência relatada</span><div class="scale-bar" style="--w:85%"></div><span class="v">sim</span></div>
+      <p class="small muted" style="margin-top:.8em">O cenário justifica a busca por novos candidatos em fontes naturais pouco exploradas.</p>
+    </div>
+  </div>
+
+  <div class="refs">Fontes: Dias <i>et al.</i> (2013); Rath <i>et al.</i> (2003); Gomes <i>et al.</i> (2011).</div>
+</section>
+
+<!-- 4 OBJETIVO -->
+<section class="slide" data-title="Objetivo">
+  <div class="kicker">Pergunta de pesquisa</div>
+  <h2>Moléculas isoladas da fermentação do cacau <span class="grad">podem interessar à indústria farmacêutica?</span></h2>
+  <div class="cols-3" style="margin-top:1.1em">
+    <div class="tile frag"><div class="ico">🎯</div><h4>Objetivo geral</h4><p>Avaliar, por docagem molecular, o potencial de interação de moléculas dos exsudatos do cacau com alvos de doenças tropicais.</p></div>
+    <div class="tile frag"><div class="ico">🧪</div><h4>Como</h4><p>11 moléculas × 8 proteínas-alvo = 88 ensaios computacionais, mais os ligantes de referência.</p></div>
+    <div class="tile frag"><div class="ico">📏</div><h4>Critério</h4><p>Comparar cada molécula com o ligante cocristalizado do próprio alvo.</p></div>
+  </div>
+  <p class="frag muted" style="margin-top:1.3em">Nenhum ensaio de bancada: este é um estudo <b>exploratório</b>, de priorização de candidatos.</p>
+
+  <div class="refs">Fontes: Rocha <i>et al.</i> (2025); Paggi <i>et al.</i> (2024).</div>
+</section>
+
+<!-- OBJETIVOS ESPECÍFICOS -->
+<section class="slide dense" data-title="Objetivos específicos">
+  <div class="kicker">Objetivos específicos</div>
+  <h2>Oito etapas, <span class="grad">do alvo à interação</span></h2>
+  <div class="cols-4" style="margin-top:.8em">
+    <div class="tile frag"><div class="n mono hl">01</div><p>Selecionar as proteínas-alvo.</p></div>
+    <div class="tile frag"><div class="n mono hl">02</div><p>Preparar as estruturas proteicas.</p></div>
+    <div class="tile frag"><div class="n mono hl">03</div><p>Preparar as 11 moléculas selecionadas.</p></div>
+    <div class="tile frag"><div class="n mono hl">04</div><p>Realizar a docagem molecular.</p></div>
+  </div>
+  <div class="cols-4" style="margin-top:.8em">
+    <div class="tile frag"><div class="n mono hl">05</div><p>Comparar as energias de ligação obtidas.</p></div>
+    <div class="tile frag"><div class="n mono hl">06</div><p>Comparar essas energias com as dos ligantes cocristalizados.</p></div>
+    <div class="tile frag"><div class="n mono hl">07</div><p>Selecionar os complexos mais promissores.</p></div>
+    <div class="tile frag"><div class="n mono hl">08</div><p>Analisar as principais interações proteína–ligante.</p></div>
+  </div>
+</section>
+
+<!-- 5 CACAU -->
+<section class="slide" data-title="O cacau">
+  <div class="cols">
+    <div>
+      <div class="kicker">Cacau como fonte de moléculas orgânicas</div>
+      <h2>O que sobra da fermentação do <span class="grad">cacau</span></h2>
+      <ul>
+        <li class="frag">Rondônia é um dos polos produtores de <b><i>Theobroma cacao</i></b> no país.</li>
+        <li class="frag">Durante a fermentação das amêndoas escorre um líquido — o <b class="hl">exsudato</b> — hoje tratado como resíduo.</li>
+        <li class="frag">Esse material é rico em <b>flavan-3-óis</b> (catequina, procianidinas) e <b>metilxantinas</b> (cafeína, teobromina).</li>
+        <li class="frag">As 11 moléculas deste estudo vêm da <b class="hl2">desreplicação</b> desse exsudato.</li>
+      </ul>
+    </div>
+    <div class="tile frag">
+      <div class="ico">🌿</div>
+      <h4>Por que faz sentido olhar para aí</h4>
+      <p>Produtos naturais respondem por boa parte dos fármacos aprovados. Um subproduto abundante, regional e já disponível é um ponto de partida barato para triagem computacional.</p>
+      <p style="margin-top:.7em"><span class="tag tag-t">resíduo</span> <span class="tag tag-b">regional</span> <span class="tag tag-w">pouco explorado</span></p>
+    </div>
+  </div>
+
+  <div class="refs">Fontes: Galvão <i>et al.</i> (2023).</div>
+</section>
+
+<!-- REFERENCIAL: DOCAGEM -->
+<section class="slide" data-title="O que é docagem">
+  <div class="cols">
+    <div>
+      <div class="kicker">Referencial teórico</div>
+      <h2>A molécula é a chave. <span class="grad">A proteína é a fechadura.</span></h2>
+      <ul>
+        <li class="frag">A docagem prevê a <b class="hl">orientação e a conformação</b> que um ligante assume no sítio de ligação da proteína.</li>
+        <li class="frag">E estima a <b class="hl2">energia</b> associada à formação do complexo proteína–ligante.</li>
+        <li class="frag">É uma estratégia de <b>triagem virtual</b>: reduz o número de candidatos antes da bancada.</li>
+        <li class="frag"><b class="hl3">Os resultados são preditivos</b> e dependem de confirmação experimental.</li>
+      </ul>
+    </div>
+    <div class="hide-mobile">
+      <svg viewBox="0 0 420 330" class="dock-svg" aria-label="Ligante encaixando no sítio ativo de uma proteína">
+        <defs><linearGradient id="protG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3a68"/><stop offset="1" stop-color="#1a1f3a"/></linearGradient></defs>
+        <path d="M20,310 L20,115 Q20,38 108,38 L148,38 Q168,38 168,68 L168,146 Q168,170 192,170 L232,170 Q256,170 256,146 L256,68 Q256,38 286,38 L316,38 Q400,38 400,126 L400,310 Z" fill="url(#protG)" stroke="#4f8cff" stroke-opacity=".5" stroke-width="2"/>
+        <circle class="pulse" cx="180" cy="108" r="7" fill="#ff8a8a"/>
+        <circle class="pulse" cx="244" cy="132" r="7" fill="#7fb0ff"/>
+        <circle class="pulse" cx="212" cy="160" r="7" fill="#c6f35b"/>
+        <text x="210" y="262" text-anchor="middle" fill="#9aa4b8" font-size="15" font-family="Segoe UI, sans-serif">Proteína-alvo · sítio ativo</text>
+        <g stroke="#22d3c7" stroke-width="4" fill="rgba(34,211,199,.12)" stroke-linejoin="round">
+          <polygon points="212,70 242,87 242,121 212,138 182,121 182,87"/>
+          <circle cx="212" cy="104" r="13" stroke-width="3" stroke-opacity=".7"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 6 MOLECULAS -->
+<section class="slide dense" data-title="As 11 moléculas">
+  <div class="cols w4060">
+    <div>
+      <div class="kicker">Os candidatos</div>
+      <h2>As <span class="grad">11 moléculas</span> avaliadas</h2>
+      <p class="frag">Quatro classes químicas distintas: <b class="hl">flavan-3-óis</b> (M1, M5), <b class="hl2">metilxantinas</b> (M3, M4), <b>aminoácidos e derivados</b> (M7, M10, M11) e outros metabólitos.</p>
+      <p class="frag" style="margin-top:.7em">Essa diversidade é proposital: permite comparar como tamanho, polaridade e aromaticidade afetam o encaixe.</p>
+    </div>
+    <div class="fig frag"><img src="img/candidatos.png" alt="Estruturas químicas das 11 moléculas"></div>
+  </div>
+
+  <div class="refs">Fontes: Galvão <i>et al.</i> (2023); estruturas desenhadas pela autora.</div>
+</section>
+
+<!-- 7 ALVOS -->
+<section class="slide dense" data-title="Os 8 alvos">
+  <div class="cols" style="grid-template-columns: .72fr 1.6fr; gap:2.2em">
+    <div>
+      <div class="kicker">Os alvos</div>
+      <h2>Uma proteína <span class="grad">essencial</span> para cada doença</h2>
+      <p class="frag">Todas as estruturas vêm do <b>Protein Data Bank</b>, com resolução entre <b class="hl">1,85 e 2,70 Å</b> e ligante cocristalizado conhecido.</p>
+      <p class="frag" style="margin-top:.7em">O ligante cocristalizado é o <b class="hl2">controle</b>: ele é redocado no mesmo sítio, nas mesmas condições.</p>
+      <p class="frag small muted" style="margin-top:.7em">As coordenadas do centro da caixa tornam o estudo reproduzível: a busca foi feita num cubo de 20 × 20 × 20 Å.</p>
+    </div>
+    <div class="frag"><table class="heat" style="font-size:.74em"><thead><tr><th class="rowh">Doença</th><th style="text-align:left">Proteína-alvo</th><th>PDB</th><th>Res. (Å)</th><th>Ligante ref.</th><th>Centro da caixa (x; y; z) (Å)</th></tr></thead><tbody><tr><th class="rowh">Dengue</th><td style="text-align:left;background:rgba(255,255,255,.03)">Protease NS2B/NS3</td><td style="background:rgba(79,140,255,.14)">6MO0</td><td style="background:rgba(255,255,255,.03)">2,70</td><td style="background:rgba(255,255,255,.03)">JVJ</td><td style="background:rgba(255,255,255,.03)">9,65; −59,64; 7,06</td></tr><tr><th class="rowh">Zika</th><td style="text-align:left;background:rgba(255,255,255,.03)">Protease NS2B/NS3</td><td style="background:rgba(79,140,255,.14)">7VXX</td><td style="background:rgba(255,255,255,.03)">1,90</td><td style="background:rgba(255,255,255,.03)">PBZ</td><td style="background:rgba(255,255,255,.03)">−29,96; 17,31; −32,99</td></tr><tr><th class="rowh">Chikungunya</th><td style="text-align:left;background:rgba(255,255,255,.03)">Macrodomínio nsP3</td><td style="background:rgba(79,140,255,.14)">6W7H</td><td style="background:rgba(255,255,255,.03)">1,95</td><td style="background:rgba(255,255,255,.03)">TEV</td><td style="background:rgba(255,255,255,.03)">6,85; 2,89; −13,84</td></tr><tr><th class="rowh">Malária</th><td style="text-align:left;background:rgba(255,255,255,.03)">PfDHODH</td><td style="background:rgba(79,140,255,.14)">4RX0</td><td style="background:rgba(255,255,255,.03)">2,25</td><td style="background:rgba(255,255,255,.03)">D65</td><td style="background:rgba(255,255,255,.03)">−29,40; −9,53; −14,10</td></tr><tr><th class="rowh">Doença de Chagas</th><td style="text-align:left;background:rgba(255,255,255,.03)">Cruzaína</td><td style="background:rgba(79,140,255,.14)">4KLB</td><td style="background:rgba(255,255,255,.03)">2,62</td><td style="background:rgba(255,255,255,.03)">1RV</td><td style="background:rgba(255,255,255,.03)">31,72; 0,23; 20,19</td></tr><tr><th class="rowh">Leishmaniose</th><td style="text-align:left;background:rgba(255,255,255,.03)">Tripanotiona redutase</td><td style="background:rgba(79,140,255,.14)">6T95</td><td style="background:rgba(255,255,255,.03)">2,50</td><td style="background:rgba(255,255,255,.03)">MWT</td><td style="background:rgba(255,255,255,.03)">22,77; 0,83; −65,84</td></tr><tr><th class="rowh">Febre amarela</th><td style="text-align:left;background:rgba(255,255,255,.03)">NS5 metiltransferase</td><td style="background:rgba(79,140,255,.14)">3EVB</td><td style="background:rgba(255,255,255,.03)">1,85</td><td style="background:rgba(255,255,255,.03)">SAH</td><td style="background:rgba(255,255,255,.03)">26,03; 30,96; −27,69</td></tr><tr><th class="rowh">Esquistossomose</th><td style="text-align:left;background:rgba(255,255,255,.03)">Purina nucleosídeo fosforilase</td><td style="background:rgba(79,140,255,.14)">3E0Q</td><td style="background:rgba(255,255,255,.03)">1,90</td><td style="background:rgba(255,255,255,.03)">JFD</td><td style="background:rgba(255,255,255,.03)">17,02; 3,46; 29,80</td></tr></tbody></table></div>
+  </div>
+
+  <div class="refs">Fontes: Berman <i>et al.</i> (2000) — Protein Data Bank.</div>
+</section>
+
+<!-- 8 METODOLOGIA -->
+<section class="slide" data-title="Metodologia">
+  <div class="kicker">Metodologia</div>
+  <h2>Do <span class="grad">SMILES</span> à pose</h2>
+  <p class="frag" style="margin-bottom:.9em">As 11 moléculas não foram isoladas neste trabalho: elas vêm de <b class="hl">estudos anteriores do orientador</b>, que as identificou nos exsudatos da fermentação do cacau por técnicas de <b>desreplicação</b> durante o doutorado, com apoio da ferramenta <b class="hl2 mono">LUMIOS</b> (<i>Label Using Machine In Organic Samples</i>).</p>
+  <div class="pipe">
+    <div class="step frag"><div class="n">01</div><div class="ico">⌨️</div><h4>SMILES</h4><p>Estrutura escrita como texto</p></div>
+    <div class="step frag"><div class="n">02</div><div class="ico">🧊</div><h4>3D</h4><p>RDKit · ETKDG · MMFF</p></div>
+    <div class="step frag"><div class="n">03</div><div class="ico">🧹</div><h4>Receptor</h4><p>Águas e heteroátomos removidos</p></div>
+    <div class="step frag"><div class="n">04</div><div class="ico">📦</div><h4>Caixa</h4><p>20 × 20 × 20 Å sobre o sítio</p></div>
+    <div class="step frag"><div class="n">05</div><div class="ico">⚙️</div><h4>Docagem</h4><p>AutoDock Vina · Dynamic Dock</p></div>
+    <div class="step frag"><div class="n">06</div><div class="ico">🔬</div><h4>Análise</h4><p>Interações 2D e 3D</p></div>
+  </div>
+  <p class="frag muted" style="margin-top:1.2em">Tudo automatizado na plataforma <b>Dynamic Dock</b> (<span class="mono hl">dynamicdock.rafaelvieira.org</span>), desenvolvida no IFRO — o que torna os 88 ensaios reprodutíveis.</p>
+
+  <div class="refs">Fontes: Vieira, R. — LUMIOS (<i>Label Using Machine In Organic Samples</i>); Trott; Olson (2010); Eberhardt <i>et al.</i> (2021); Riniker; Landrum (2015); Halgren (1996).</div>
+</section>
+
+
+<!-- A FERRAMENTA -->
+<section class="slide dense" data-title="A ferramenta">
+  <div class="kicker">A ferramenta</div>
+  <h2>Toda a docagem foi feita no <span class="grad">Dynamic Dock 2</span></h2>
+  <div class="fig-row frag">
+    <div class="fig"><img src="img/dynamicdock.png" alt="Página do Dynamic Dock 2"></div>
+    <div class="fig"><img src="img/certificado.png" alt="Certificado de registro de programa de computador no INPI"></div>
+  </div>
+  <p class="frag" style="margin-top:.9em">Plataforma livre e de código aberto desenvolvida no <b>IFRO</b>, que automatiza o preparo da proteína e do ligante, a detecção do sítio ativo e a execução do docking sobre o <b>AutoDock Vina</b>.</p>
+  <p class="frag" style="margin-top:.5em">Registrada no <b class="hl">INPI</b> sob o processo <b class="mono">BR512026006804-5</b>, de titularidade do Instituto Federal de Rondônia e autoria de <b>Rafael Vieira</b>, Kally Alves de Sousa e Vitor Hugo Batista. Disponível em <b class="hl mono">dynamicdock.rafaelvieira.org</b>.</p>
+</section>
+
+<!-- 9 COMO LER -->
+<section class="slide" data-title="Como ler">
+  <div class="cols">
+    <div>
+      <div class="kicker">Interpretação</div>
+      <h2>O que o <span class="grad">número</span> quer dizer</h2>
+      <ul>
+        <li class="frag">Score <b>mais negativo</b> = afinidade <b>prevista</b> maior.</li>
+        <li class="frag">A comparação que vale é com o <b class="hl">ligante de referência</b> do mesmo alvo.</li>
+        <li class="frag">Moléculas grandes tendem a pontuar melhor só por terem mais contatos — daí a <b class="hl2">eficiência do ligante</b>.</li>
+        <li class="frag"><b class="hl3">Score não é atividade:</b> é hipótese a confirmar em bancada.</li>
+      </ul>
+    </div>
+    <div class="tile frag">
+      <p class="small muted" style="margin-bottom:.5em">Referência aproximada (Vina, kcal/mol)</p>
+      <div class="frag"><div class="scale-row"><span>Fraca</span><div class="scale-bar" style="--w:35%"></div><span class="v">−4 a −6</span></div></div>
+      <div class="frag"><div class="scale-row"><span>Moderada</span><div class="scale-bar" style="--w:65%"></div><span class="v">−6 a −8</span></div></div>
+      <div class="frag"><div class="scale-row"><span>Forte</span><div class="scale-bar" style="--w:95%"></div><span class="v">≤ −8</span></div></div>
+      <p class="small muted" style="margin-top:.8em">Os limites dependem do alvo e do tamanho da molécula.</p>
+    </div>
+  </div>
+
+  <div class="refs">Fontes: Pantsar; Poso (2018); Paggi <i>et al.</i> (2024); Brylinski (2018).</div>
+</section>
+
+<!-- DIVISÓRIA -->
+<section class="slide" data-title="Resultados e discussão">
+  <div style="text-align:center">
+    <div class="kicker">Parte 2</div>
+    <h1>Resultados e <span class="grad">discussão</span></h1>
+    <p class="lead" style="margin:1em auto 0">88 ensaios de docagem: 11 moléculas frente a 8 proteínas-alvo, mais os ligantes cocristalizados de cada estrutura.</p>
+  </div>
+</section>
+
+<!-- 10 MAPA DE CALOR -->
+<section class="slide dense" data-title="Resultado geral">
+  <div class="kicker">Resultado geral · 88 ensaios</div>
+  <h2>Todas as moléculas, <span class="grad">todos os alvos</span></h2>
+  <div class="frag"><table class="heat"><thead><tr><th class="rowh"></th><th>Dengue</th><th>Zika</th><th>Chagas</th><th>Chikungunya</th><th>Malária</th><th>Leishmaniose</th><th>Febre amarela</th><th>Esquistossomose</th></tr></thead><tbody><tr><th class="rowh">M1 – Catequina</th><td class="best" style="background:var(--s4)" title="M1 – Catequina · Dengue: −7,8 kcal/mol">−7,8</td><td class="" style="background:var(--s4)" title="M1 – Catequina · Zika: −7,5 kcal/mol">−7,5</td><td class="" style="background:var(--s3)" title="M1 – Catequina · Chagas: −6,7 kcal/mol">−6,7</td><td class="best" style="background:var(--s5)" title="M1 – Catequina · Chikungunya: −8,3 kcal/mol">−8,3</td><td class="best" style="background:var(--s5)" title="M1 – Catequina · Malária: −8,1 kcal/mol">−8,1</td><td class="best" style="background:var(--s3)" title="M1 – Catequina · Leishmaniose: −6,3 kcal/mol">−6,3</td><td class="" style="background:var(--s5)" title="M1 – Catequina · Febre amarela: −8,2 kcal/mol">−8,2</td><td class="best" style="background:var(--s5)" title="M1 – Catequina · Esquistossomose: −9,6 kcal/mol">−9,6</td></tr><tr><th class="rowh">M2 – Trealose</th><td class="" style="background:var(--s2)" title="M2 – Trealose · Dengue: −5,7 kcal/mol">−5,7</td><td class="" style="background:var(--s3)" title="M2 – Trealose · Zika: −6,1 kcal/mol">−6,1</td><td class="" style="background:var(--s3)" title="M2 – Trealose · Chagas: −6,0 kcal/mol">−6,0</td><td class="" style="background:var(--s4)" title="M2 – Trealose · Chikungunya: −7,9 kcal/mol">−7,9</td><td class="" style="background:var(--s4)" title="M2 – Trealose · Malária: −7,5 kcal/mol">−7,5</td><td class="" style="background:var(--s2)" title="M2 – Trealose · Leishmaniose: −5,1 kcal/mol">−5,1</td><td class="" style="background:var(--s4)" title="M2 – Trealose · Febre amarela: −7,1 kcal/mol">−7,1</td><td class="" style="background:var(--s3)" title="M2 – Trealose · Esquistossomose: −6,9 kcal/mol">−6,9</td></tr><tr><th class="rowh">M3 – Teobromina</th><td class="" style="background:var(--s2)" title="M3 – Teobromina · Dengue: −5,0 kcal/mol">−5,0</td><td class="" style="background:var(--s1)" title="M3 – Teobromina · Zika: −4,8 kcal/mol">−4,8</td><td class="" style="background:var(--s2)" title="M3 – Teobromina · Chagas: −5,0 kcal/mol">−5,0</td><td class="" style="background:var(--s2)" title="M3 – Teobromina · Chikungunya: −5,7 kcal/mol">−5,7</td><td class="" style="background:var(--s2)" title="M3 – Teobromina · Malária: −5,9 kcal/mol">−5,9</td><td class="" style="background:var(--s1)" title="M3 – Teobromina · Leishmaniose: −4,3 kcal/mol">−4,3</td><td class="" style="background:var(--s2)" title="M3 – Teobromina · Febre amarela: −5,3 kcal/mol">−5,3</td><td class="" style="background:var(--s2)" title="M3 – Teobromina · Esquistossomose: −5,8 kcal/mol">−5,8</td></tr><tr><th class="rowh">M4 – Cafeína</th><td class="" style="background:var(--s1)" title="M4 – Cafeína · Dengue: −4,7 kcal/mol">−4,7</td><td class="" style="background:var(--s1)" title="M4 – Cafeína · Zika: −4,5 kcal/mol">−4,5</td><td class="" style="background:var(--s1)" title="M4 – Cafeína · Chagas: −4,6 kcal/mol">−4,6</td><td class="" style="background:var(--s2)" title="M4 – Cafeína · Chikungunya: −5,6 kcal/mol">−5,6</td><td class="" style="background:var(--s2)" title="M4 – Cafeína · Malária: −5,9 kcal/mol">−5,9</td><td class="" style="background:var(--s1)" title="M4 – Cafeína · Leishmaniose: −4,0 kcal/mol">−4,0</td><td class="" style="background:var(--s1)" title="M4 – Cafeína · Febre amarela: −4,8 kcal/mol">−4,8</td><td class="" style="background:var(--s2)" title="M4 – Cafeína · Esquistossomose: −5,3 kcal/mol">−5,3</td></tr><tr><th class="rowh">M5 – Procianidina</th><td class="" style="background:var(--s3)" title="M5 – Procianidina · Dengue: −6,0 kcal/mol">−6,0</td><td class="best" style="background:var(--s4)" title="M5 – Procianidina · Zika: −7,9 kcal/mol">−7,9</td><td class="best" style="background:var(--s4)" title="M5 – Procianidina · Chagas: −7,2 kcal/mol">−7,2</td><td class="" style="background:var(--s4)" title="M5 – Procianidina · Chikungunya: −7,5 kcal/mol">−7,5</td><td class="null " title="M5 – Procianidina · Malária: +6,4 kcal/mol (sem pose válida)">+6,4</td><td class="best" style="background:var(--s3)" title="M5 – Procianidina · Leishmaniose: −6,3 kcal/mol">−6,3</td><td class="best" style="background:var(--s5)" title="M5 – Procianidina · Febre amarela: −9,3 kcal/mol">−9,3</td><td class="" style="background:var(--s1)" title="M5 – Procianidina · Esquistossomose: −1,5 kcal/mol">−1,5</td></tr><tr><th class="rowh">M6 – Adenina</th><td class="" style="background:var(--s2)" title="M6 – Adenina · Dengue: −5,1 kcal/mol">−5,1</td><td class="" style="background:var(--s2)" title="M6 – Adenina · Zika: −5,2 kcal/mol">−5,2</td><td class="" style="background:var(--s1)" title="M6 – Adenina · Chagas: −4,8 kcal/mol">−4,8</td><td class="" style="background:var(--s2)" title="M6 – Adenina · Chikungunya: −5,9 kcal/mol">−5,9</td><td class="" style="background:var(--s2)" title="M6 – Adenina · Malária: −5,6 kcal/mol">−5,6</td><td class="" style="background:var(--s1)" title="M6 – Adenina · Leishmaniose: −4,5 kcal/mol">−4,5</td><td class="" style="background:var(--s2)" title="M6 – Adenina · Febre amarela: −5,5 kcal/mol">−5,5</td><td class="" style="background:var(--s2)" title="M6 – Adenina · Esquistossomose: −5,6 kcal/mol">−5,6</td></tr><tr><th class="rowh">M7 – Indol-3-acetamida</th><td class="" style="background:var(--s3)" title="M7 – Indol-3-acetamida · Dengue: −6,6 kcal/mol">−6,6</td><td class="" style="background:var(--s3)" title="M7 – Indol-3-acetamida · Zika: −6,4 kcal/mol">−6,4</td><td class="" style="background:var(--s2)" title="M7 – Indol-3-acetamida · Chagas: −5,5 kcal/mol">−5,5</td><td class="" style="background:var(--s4)" title="M7 – Indol-3-acetamida · Chikungunya: −7,1 kcal/mol">−7,1</td><td class="" style="background:var(--s4)" title="M7 – Indol-3-acetamida · Malária: −7,4 kcal/mol">−7,4</td><td class="" style="background:var(--s2)" title="M7 – Indol-3-acetamida · Leishmaniose: −5,3 kcal/mol">−5,3</td><td class="" style="background:var(--s3)" title="M7 – Indol-3-acetamida · Febre amarela: −6,5 kcal/mol">−6,5</td><td class="" style="background:var(--s3)" title="M7 – Indol-3-acetamida · Esquistossomose: −6,9 kcal/mol">−6,9</td></tr><tr><th class="rowh">M8 – Ácido ftálico</th><td class="" style="background:var(--s2)" title="M8 – Ácido ftálico · Dengue: −5,9 kcal/mol">−5,9</td><td class="" style="background:var(--s2)" title="M8 – Ácido ftálico · Zika: −5,3 kcal/mol">−5,3</td><td class="" style="background:var(--s1)" title="M8 – Ácido ftálico · Chagas: −4,8 kcal/mol">−4,8</td><td class="" style="background:var(--s3)" title="M8 – Ácido ftálico · Chikungunya: −6,3 kcal/mol">−6,3</td><td class="" style="background:var(--s3)" title="M8 – Ácido ftálico · Malária: −6,5 kcal/mol">−6,5</td><td class="" style="background:var(--s1)" title="M8 – Ácido ftálico · Leishmaniose: −4,5 kcal/mol">−4,5</td><td class="" style="background:var(--s2)" title="M8 – Ácido ftálico · Febre amarela: −5,9 kcal/mol">−5,9</td><td class="" style="background:var(--s2)" title="M8 – Ácido ftálico · Esquistossomose: −5,8 kcal/mol">−5,8</td></tr><tr><th class="rowh">M9 – Anidrido ftálico</th><td class="" style="background:var(--s2)" title="M9 – Anidrido ftálico · Dengue: −5,5 kcal/mol">−5,5</td><td class="" style="background:var(--s2)" title="M9 – Anidrido ftálico · Zika: −5,7 kcal/mol">−5,7</td><td class="" style="background:var(--s2)" title="M9 – Anidrido ftálico · Chagas: −5,0 kcal/mol">−5,0</td><td class="" style="background:var(--s3)" title="M9 – Anidrido ftálico · Chikungunya: −6,1 kcal/mol">−6,1</td><td class="" style="background:var(--s3)" title="M9 – Anidrido ftálico · Malária: −6,8 kcal/mol">−6,8</td><td class="" style="background:var(--s1)" title="M9 – Anidrido ftálico · Leishmaniose: −4,4 kcal/mol">−4,4</td><td class="" style="background:var(--s3)" title="M9 – Anidrido ftálico · Febre amarela: −6,0 kcal/mol">−6,0</td><td class="" style="background:var(--s2)" title="M9 – Anidrido ftálico · Esquistossomose: −5,9 kcal/mol">−5,9</td></tr><tr><th class="rowh">M10 – L-fenilalanina</th><td class="" style="background:var(--s3)" title="M10 – L-fenilalanina · Dengue: −6,0 kcal/mol">−6,0</td><td class="" style="background:var(--s2)" title="M10 – L-fenilalanina · Zika: −5,7 kcal/mol">−5,7</td><td class="" style="background:var(--s1)" title="M10 – L-fenilalanina · Chagas: −4,8 kcal/mol">−4,8</td><td class="" style="background:var(--s3)" title="M10 – L-fenilalanina · Chikungunya: −6,5 kcal/mol">−6,5</td><td class="" style="background:var(--s3)" title="M10 – L-fenilalanina · Malária: −6,4 kcal/mol">−6,4</td><td class="" style="background:var(--s1)" title="M10 – L-fenilalanina · Leishmaniose: −4,8 kcal/mol">−4,8</td><td class="" style="background:var(--s3)" title="M10 – L-fenilalanina · Febre amarela: −6,0 kcal/mol">−6,0</td><td class="" style="background:var(--s3)" title="M10 – L-fenilalanina · Esquistossomose: −6,4 kcal/mol">−6,4</td></tr><tr><th class="rowh">M11 – L-tirosina</th><td class="" style="background:var(--s2)" title="M11 – L-tirosina · Dengue: −5,9 kcal/mol">−5,9</td><td class="" style="background:var(--s3)" title="M11 – L-tirosina · Zika: −6,3 kcal/mol">−6,3</td><td class="" style="background:var(--s2)" title="M11 – L-tirosina · Chagas: −5,0 kcal/mol">−5,0</td><td class="" style="background:var(--s3)" title="M11 – L-tirosina · Chikungunya: −6,7 kcal/mol">−6,7</td><td class="" style="background:var(--s3)" title="M11 – L-tirosina · Malária: −6,7 kcal/mol">−6,7</td><td class="" style="background:var(--s1)" title="M11 – L-tirosina · Leishmaniose: −4,9 kcal/mol">−4,9</td><td class="" style="background:var(--s3)" title="M11 – L-tirosina · Febre amarela: −6,2 kcal/mol">−6,2</td><td class="" style="background:var(--s3)" title="M11 – L-tirosina · Esquistossomose: −6,5 kcal/mol">−6,5</td></tr><tr class="ref"><th class="rowh">Ligante de referência</th><td title="Ligante cocristalizado · Dengue: −7,1 kcal/mol">−7,1</td><td title="Ligante cocristalizado · Zika: −5,6 kcal/mol">−5,6</td><td title="Ligante cocristalizado · Chagas: −5,2 kcal/mol">−5,2</td><td title="Ligante cocristalizado · Chikungunya: −6,0 kcal/mol">−6,0</td><td title="Ligante cocristalizado · Malária: −4,5 kcal/mol">−4,5</td><td title="Ligante cocristalizado · Leishmaniose: −6,7 kcal/mol">−6,7</td><td title="Ligante cocristalizado · Febre amarela: −7,9 kcal/mol">−7,9</td><td title="Ligante cocristalizado · Esquistossomose: −5,8 kcal/mol">−5,8</td></tr></tbody></table></div>
+  <div class="frag"><div class="legend"><span>Afinidade (kcal/mol):</span><span><i style="background:var(--s1)"></i>&gt; −5,0</span><span><i style="background:var(--s2)"></i>−5,0 a −6,0</span><span><i style="background:var(--s3)"></i>−6,0 a −7,0</span><span><i style="background:var(--s4)"></i>−7,0 a −8,0</span><span><i style="background:var(--s5)"></i>≤ −8,0</span><span><i style="background:var(--s-null)"></i>sem pose válida</span><span style="border:1.5px solid rgba(255,255,255,.75);border-radius:.2em;padding:0 .4em">contorno = melhor do alvo</span></div></div>
+  <p class="frag muted" style="margin-top:.5em">Duas linhas concentram o azul escuro: <b class="hl">catequina (M1)</b> e <b class="hl">procianidina (M5)</b>. As metilxantinas e os aminoácidos formam um bloco claro.</p>
+
+  <div class="refs">Fontes: Dados próprios (2026) · docagem em AutoDock Vina pela plataforma Dynamic Dock.</div>
+</section>
+
+<!-- 11 DELTA -->
+<section class="slide" data-title="Contra a referência">
+  <div class="cols w4060">
+    <div>
+      <h2>Comparação dos <span class="grad">resultados</span></h2>
+      <p class="frag" style="margin-top:.8em">Em <b class="hl">sete dos oito alvos</b> a melhor molécula do cacau superou o ligante de referência nas mesmas condições.</p>
+      <p class="frag" style="margin-top:.6em">A exceção é a leishmaniose, por uma diferença pequena (+0,4 kcal/mol).</p>
+      <p class="frag small muted" style="margin-top:.8em">Atenção: na malária, o ligante de referência redocado teve desempenho atipicamente fraco — o resultado precisa ser confirmado antes de ser apresentado como vantagem.</p>
+    </div>
+    <div>
+      <div class="frag">
+        <div class="chart-title">Δ = afinidade da molécula − afinidade da referência</div>
+        <div class="chart-sub">kcal/mol · valores negativos favorecem a molécula do cacau</div>
+      </div>
+      <div class="frag"><div class="div-row"><span>Dengue</span><div class="div-track"><div class="zero"></div><div class="div-bar" style="--w:8.8%; right:50%; background:var(--d-cool)"></div></div><span class="v" style="color:var(--d-cool)">−0,7</span></div></div><div class="frag"><div class="div-row"><span>Zika</span><div class="div-track"><div class="zero"></div><div class="div-bar" style="--w:28.7%; right:50%; background:var(--d-cool)"></div></div><span class="v" style="color:var(--d-cool)">−2,3</span></div></div><div class="frag"><div class="div-row"><span>Chikungunya</span><div class="div-track"><div class="zero"></div><div class="div-bar" style="--w:28.7%; right:50%; background:var(--d-cool)"></div></div><span class="v" style="color:var(--d-cool)">−2,3</span></div></div><div class="frag"><div class="div-row"><span>Malária</span><div class="div-track"><div class="zero"></div><div class="div-bar" style="--w:45.0%; right:50%; background:var(--d-cool)"></div></div><span class="v" style="color:var(--d-cool)">−3,6</span></div></div><div class="frag"><div class="div-row"><span>Chagas</span><div class="div-track"><div class="zero"></div><div class="div-bar" style="--w:25.0%; right:50%; background:var(--d-cool)"></div></div><span class="v" style="color:var(--d-cool)">−2,0</span></div></div><div class="frag"><div class="div-row"><span>Leishmaniose</span><div class="div-track"><div class="zero"></div><div class="div-bar" style="--w:5.0%; left:50%; background:var(--d-warm)"></div></div><span class="v" style="color:var(--d-warm)">+0,4</span></div></div><div class="frag"><div class="div-row"><span>Febre amarela</span><div class="div-track"><div class="zero"></div><div class="div-bar" style="--w:17.5%; right:50%; background:var(--d-cool)"></div></div><span class="v" style="color:var(--d-cool)">−1,4</span></div></div><div class="frag"><div class="div-row"><span>Esquistossomose</span><div class="div-track"><div class="zero"></div><div class="div-bar" style="--w:47.5%; right:50%; background:var(--d-cool)"></div></div><span class="v" style="color:var(--d-cool)">−3,8</span></div></div>
+      <div class="legend frag"><span><i style="background:var(--d-cool)"></i>melhor que a referência</span><span><i style="background:var(--d-warm)"></i>pior que a referência</span></div>
+    </div>
+  </div>
+
+  <div class="refs">Fontes: Dados próprios (2026) · ligantes cocristalizados redocados nas mesmas condições.</div>
+</section>
+
+<!-- POR QUE ESSAS DUAS -->
+<section class="slide dense" data-title="A química das duas moléculas">
+  <div class="kicker">Por que justamente estas duas</div>
+  <h2>O que a <span class="grad">estrutura</span> explica dos resultados</h2>
+  <div class="cols w4060" style="margin-top:.5em">
+    <div>
+      <svg viewBox="34 30 340 218" class="mol-svg" aria-label="Estrutura da catequina com as cinco hidroxilas destacadas">
+  <g fill="none" stroke="#c6d0e2" stroke-width="2.6" stroke-linejoin="round">
+    <polygon points="154.6,150 120,130 85.4,150 85.4,190 120,210 154.6,190"/>
+    <polygon points="154.6,150 189.3,130 223.9,150 223.9,190 189.3,210 154.6,190"/>
+    <polygon points="258.4,130 258.4,90 293,70 327.6,90 327.6,130 293,150"/>
+  </g>
+  <circle cx="120" cy="170" r="21" fill="none" stroke="#7f8da5" stroke-width="2"/>
+  <circle cx="293" cy="110" r="21" fill="none" stroke="#7f8da5" stroke-width="2"/>
+  <line x1="223.9" y1="150" x2="258.4" y2="130" stroke="#c6d0e2" stroke-width="2.6"/>
+  <g font-size="15" font-weight="700" fill="#22d3c7" font-family="inherit">
+    <text x="178" y="126" text-anchor="middle">O</text>
+    <text x="60" y="146" text-anchor="end">HO</text>
+    <text x="120" y="232" text-anchor="middle">OH</text>
+    <text x="238" y="206" text-anchor="start">OH</text>
+    <text x="287" y="56" text-anchor="end">OH</text>
+    <text x="347" y="84" text-anchor="start">OH</text>
+  </g>
+  <g stroke="#22d3c7" stroke-width="2.4">
+    <line x1="85.4" y1="150" x2="73" y2="144"/>
+    <line x1="120" y1="210" x2="120" y2="222"/>
+    <line x1="223.9" y1="190" x2="237" y2="198"/>
+    <line x1="293" y1="70" x2="293" y2="56"/>
+    <line x1="327.6" y1="90" x2="341" y2="82"/>
+  </g>
+  <g font-size="14" font-weight="800" fill="#6f7c92" font-family="inherit">
+    <text x="120" y="176" text-anchor="middle">A</text>
+    <text x="186" y="176" text-anchor="middle">C</text>
+    <text x="293" y="116" text-anchor="middle">B</text>
+  </g>
+  <g font-size="11" fill="#8b97ad" font-family="inherit">
+    <text x="78" y="167">7</text><text x="137" y="205">5</text>
+    <text x="216" y="206">3</text><text x="276" y="74">3&#8242;</text><text x="334" y="110">4&#8242;</text>
+  </g>
+</svg>
+      <p class="fig-cap">Catequina: flavan-3-ol com cinco hidroxilas (5, 7, 3, 3&#8242; e 4&#8242;).</p>
+    </div>
+    <div>
+      <ul>
+        <li class="frag">Cada <b class="hl">OH</b> é ao mesmo tempo <b>doadora</b> e <b>aceptora</b> de ligação de hidrogênio — cinco pontos de ancoragem em apenas 290 g/mol.</li>
+        <li class="frag">As hidroxilas 3&#8242; e 4&#8242; formam um <b class="hl2">catecol</b>: duas OH vizinhas que quelam o mesmo resíduo ácido, fazendo duas ligações de uma vez.</li>
+        <li class="frag">Os anéis <b>A</b> e <b>B</b> são aromáticos — daí o <b>π–π</b>, o <b>π-alquila</b> e o empilhamento <b>amida–π</b> observados com ALA A:118, MET A:221 e PHE B:161.</li>
+        <li class="frag">O anel <b>C</b> é um pirano em meia-cadeira, com estereocentros em C2 e C3: a molécula <b>se acomoda</b> ao sítio em vez de impor sua geometria.</li>
+        <li class="frag"><b>logP 1,55</b> e <b class="hl">zero violações</b> de Lipinski: polar o bastante para interagir, apolar o bastante para atravessar membranas.</li>
+      </ul>
+    </ul>
+    </div>
+  </div>
+  <div class="tile frag" style="margin-top:.5em; border-left:3px solid var(--d-warm); background:rgba(212,118,31,.07)">
+    <p class="small"><b>E a procianidina?</b> Um <b>dímero</b> — duas unidades de catequina/epicatequina unidas por ligação interflavânica C4&#8594;C8, com <b class="hl">dez hidroxilas</b>. Mais OH, mais ligações de hidrogênio possíveis: daí os −9,3 na metiltransferase. Mas o dobro de átomos traz <b>594 g/mol</b>, <b>três violações de Lipinski</b> e eficiência de ligante menor: boa parte do score vem do <b>tamanho</b>, não do encaixe.</p>
+  </div>
+
+  <div class="refs">Fontes: Dados próprios (2026) · propriedades físico-químicas calculadas (massa molar, logP, regras de Lipinski).</div>
+</section>
+
+<!-- 12 DESTAQUE 1 -->
+<section class="slide dense" data-title="Esquistossomose">
+  <div class="cols w4060">
+    <div>
+      <div class="kicker">Destaque 1 · Esquistossomose</div>
+      <h2>Catequina contra a <span class="grad">purina nucleosídeo fosforilase</span></h2>
+      <p class="frag"><b class="hl" style="font-size:1.5em">−9,6</b> kcal/mol, contra −5,8 do ligante de referência: <b>Δ = −3,8</b>.</p>
+      <ul style="margin-top:.7em">
+        <li class="frag">A <b>purina nucleosídeo fosforilase</b> (PNP) é a enzima que o <i>Schistosoma mansoni</i> usa para reaproveitar purinas: o verme não sabe produzi-las do zero, então depende dela para sobreviver.</li>
+        <li class="frag">Quatro ligações de hidrogênio: <b>HIS A:88, TYR A:202, GLU A:203, VAL A:219</b>.</li>
+        <li class="frag">Empilhamento amida–π com ALA A:118 e contatos π-alquila com MET A:221 e PHE B:161.</li>
+        <li class="frag">Nenhuma interação desfavorável identificada.</li>
+      </ul>
+    </div>
+    <div><div class="fig frag"><img src="img/fig9.png" alt="Interações catequina–PNP"></div>
+      <div class="fig-cap frag">(a) diagrama 2D de interações · (b) superfície do receptor</div></div>
+  </div>
+
+  <div class="refs">Fontes: Dados próprios (2026); Postigo <i>et al.</i> (2011).</div>
+</section>
+
+<!-- 13 DESTAQUE 2 -->
+<section class="slide dense" data-title="Febre amarela">
+  <div class="cols w4060">
+    <div>
+      <div class="kicker">Destaque 2 · Febre amarela</div>
+      <h2>Procianidina contra a <span class="grad">metiltransferase viral</span></h2>
+      <p class="frag"><b class="hl" style="font-size:1.5em">−9,3</b> kcal/mol, contra −7,9 do SAH: <b>Δ = −1,4</b>.</p>
+      <ul style="margin-top:.7em">
+        <li class="frag">A <b>NS5</b> é a maior proteína do vírus da febre amarela e reúne duas funções: copiar o genoma viral e colocar a "tampa" química (<i>cap</i>) no RNA novo. É esse domínio metiltransferase que foi estudado aqui.</li>
+        <li class="frag">Sem essa tampa o vírus é reconhecido pela <b>imunidade inata</b> — por isso a enzima é alvo atraente.</li>
+        <li class="frag">O SAH, ligante de referência, é o <b>produto da reação</b> e ocupa o sítio do cofator; a procianidina poderia <b class="hl2">competir pelo mesmo sítio</b> — hipótese a confirmar.</li>
+      </ul>
+    </div>
+    <div><div class="fig frag"><img src="img/fig8.png" alt="Interações procianidina–NS5"></div>
+      <div class="fig-cap frag">(a) diagrama 2D de interações · (b) superfície do receptor</div></div>
+  </div>
+
+  <div class="refs">Fontes: Dados próprios (2026); Singh <i>et al.</i> (2012); Vasconcelos (2002).</div>
+</section>
+
+<!-- 14 DESTAQUE 3 -->
+<section class="slide dense" data-title="Chikungunya">
+  <div class="cols w4060">
+    <div>
+      <div class="kicker">Destaque 3 · Chikungunya</div>
+      <h2>Catequina contra o <span class="grad">macrodomínio nsP3</span></h2>
+      <p class="frag"><b class="hl" style="font-size:1.5em">−8,3</b> kcal/mol, contra −6,0 do TEV: <b>Δ = −2,3</b>.</p>
+      <ul style="margin-top:.7em">
+        <li class="frag">O <b>macrodomínio nsP3</b> é a parte do vírus chikungunya que remove marcações de ADP-ribose das proteínas da célula infectada — é assim que ele desarma a defesa antiviral e consegue se replicar.</li>
+        <li class="frag">Ligação de hidrogênio com <b>ALA A:22</b> e π–π em T com <b>TYR A:114</b>.</li>
+        <li class="frag">Não há antiviral específico aprovado para chikungunya.</li>
+      </ul>
+    </div>
+    <div><div class="fig frag"><img src="img/fig4.png" alt="Interações catequina–nsP3"></div>
+      <div class="fig-cap frag">(a) diagrama 2D de interações · (b) superfície do receptor</div></div>
+  </div>
+
+  <div class="refs">Fontes: Dados próprios (2026); Nguyen; Yu; Keller (2014); Seyedi <i>et al.</i> (2016).</div>
+</section>
+
+<!-- 15 EFICIENCIA DO LIGANTE -->
+<section class="slide dense" data-title="Eficiência do ligante">
+  <div class="cols w4060">
+    <div>
+      <div class="kicker">Corrigindo o viés de tamanho</div>
+      <h2>Quem rende mais <span class="grad">por átomo?</span></h2>
+      <p class="frag">A procianidina tem <b>43 átomos pesados</b>; a catequina, <b>21</b>. A eficiência do ligante corrige essa diferença:</p>
+      <p class="frag code-line" style="margin:.6em 0">LE = −ΔG / n.º de átomos pesados</p>
+      <p class="frag">A catequina fica entre <b class="hl">0,30 e 0,46</b>; a procianidina, entre <b class="hl3">0,03 e 0,22</b>. O bom desempenho da procianidina vem, em boa parte, do tamanho.</p>
+    </div>
+    <div>
+      <div class="chart-title">Eficiência do ligante por alvo</div>
+      <div class="chart-sub">kcal/mol por átomo pesado · maior é melhor</div>
+      <div class="frag"><div class="gbar-row"><span>Dengue</span><div class="gbar-stack"><div class="gbar" style="--w:80.7%; background:var(--d-cool)"><span>0,37</span></div><div class="gbar" style="--w:30.3%; background:var(--d-warm)"><span>0,14</span></div></div></div></div><div class="frag"><div class="gbar-row"><span>Zika</span><div class="gbar-stack"><div class="gbar" style="--w:77.6%; background:var(--d-cool)"><span>0,36</span></div><div class="gbar" style="--w:39.9%; background:var(--d-warm)"><span>0,18</span></div></div></div></div><div class="frag"><div class="gbar-row"><span>Chagas</span><div class="gbar-stack"><div class="gbar" style="--w:69.4%; background:var(--d-cool)"><span>0,32</span></div><div class="gbar" style="--w:36.4%; background:var(--d-warm)"><span>0,17</span></div></div></div></div><div class="frag"><div class="gbar-row"><span>Chikungunya</span><div class="gbar-stack"><div class="gbar" style="--w:85.9%; background:var(--d-cool)"><span>0,40</span></div><div class="gbar" style="--w:37.9%; background:var(--d-warm)"><span>0,17</span></div></div></div></div><div class="frag"><div class="gbar-row"><span>Malária</span><div class="gbar-stack"><div class="gbar" style="--w:83.9%; background:var(--d-cool)"><span>0,39</span></div><div class="gbar-na">sem pose válida</div></div></div></div><div class="frag"><div class="gbar-row"><span>Leishmaniose</span><div class="gbar-stack"><div class="gbar" style="--w:65.2%; background:var(--d-cool)"><span>0,30</span></div><div class="gbar" style="--w:31.9%; background:var(--d-warm)"><span>0,15</span></div></div></div></div><div class="frag"><div class="gbar-row"><span>Febre amarela</span><div class="gbar-stack"><div class="gbar" style="--w:84.9%; background:var(--d-cool)"><span>0,39</span></div><div class="gbar" style="--w:47.0%; background:var(--d-warm)"><span>0,22</span></div></div></div></div><div class="frag"><div class="gbar-row"><span>Esquistossomose</span><div class="gbar-stack"><div class="gbar" style="--w:99.4%; background:var(--d-cool)"><span>0,46</span></div><div class="gbar" style="--w:7.6%; background:var(--d-warm)"><span>0,03</span></div></div></div></div>
+      <div class="legend"><span><i style="background:var(--d-cool)"></i>Catequina (21 átomos)</span><span><i style="background:var(--d-warm)"></i>Procianidina (43 átomos)</span></div>
+    </div>
+  </div>
+
+  <div class="refs">Fontes: Dados próprios (2026); Pantsar; Poso (2018); Paggi <i>et al.</i> (2024).</div>
+</section>
+
+<!-- 16 LIPINSKI -->
+<section class="slide dense" data-title="Perfil de fármaco">
+  <div class="cols w4060">
+    <div>
+      <div class="kicker">Perfil de candidato a fármaco</div>
+      <h2>A catequina também ganha em <span class="grad">drogabilidade</span></h2>
+      <ul>
+        <li class="frag">A catequina <b class="hl">não viola nenhuma</b> das regras de Lipinski.</li>
+        <li class="frag">A procianidina viola <b class="hl3">três</b>: massa molar alta, 10 doadores e 13 aceptores de ligação de hidrogênio.</li>
+        <li class="frag">Somando afinidade, eficiência do ligante e perfil físico-químico, a <b>catequina</b> é a candidata mais consistente.</li>
+      </ul>
+    </div>
+    <div class="frag"><table class="heat" style="font-size:.82em"><thead><tr><th class="rowh">Molécula</th><th>MM (g/mol)</th><th>logP</th><th>Violações de Lipinski</th></tr></thead><tbody><tr><th class="rowh">M1 – Catequina</th><td style="background:rgba(255,255,255,.03)">290,3</td><td style="background:rgba(255,255,255,.03)">1,55</td><td style="background:rgba(79,140,255,.18)">0</td></tr><tr><th class="rowh">M5 – Procianidina</th><td style="background:rgba(255,255,255,.03)">594,5</td><td style="background:rgba(255,255,255,.03)">2,73</td><td style="background:rgba(212,118,31,.28)">3</td></tr><tr><th class="rowh">M2 – Trealose</th><td style="background:rgba(255,255,255,.03)">342,3</td><td style="background:rgba(255,255,255,.03)">−5,40</td><td style="background:rgba(212,118,31,.28)">2</td></tr><tr><th class="rowh">M3 – Teobromina</th><td style="background:rgba(255,255,255,.03)">180,2</td><td style="background:rgba(255,255,255,.03)">−1,04</td><td style="background:rgba(79,140,255,.18)">0</td></tr><tr><th class="rowh">M11 – L-tirosina</th><td style="background:rgba(255,255,255,.03)">181,2</td><td style="background:rgba(255,255,255,.03)">0,35</td><td style="background:rgba(79,140,255,.18)">0</td></tr></tbody></table>
+      <div class="legend"><span><i style="background:rgba(79,140,255,.18)"></i>sem violações</span><span><i style="background:rgba(212,118,31,.28)"></i>com violações</span></div>
+    </div>
+  </div>
+
+  <div class="refs">Fontes: Propriedades calculadas pela autora a partir dos SMILES (RDKit).</div>
+</section>
+
+<!-- 17 LIMITACOES -->
+<section class="slide" data-title="Limitações">
+  <div class="kicker">Honestidade metodológica</div>
+  <h2>O que este trabalho <span class="grad">não</span> demonstra</h2>
+  <div class="cols-4" style="margin-top:.8em">
+    <div class="tile frag"><div class="ico">🧊</div><h4>Receptor rígido</h4><p>Não há ajuste conformacional nem águas explícitas no sítio.</p></div>
+    <div class="tile frag"><div class="ico">📐</div><h4>Função de pontuação</h4><p>Correlação limitada com afinidade experimental; diferenças pequenas não são conclusivas.</p></div>
+    <div class="tile frag"><div class="ico">⚖️</div><h4>Viés de tamanho</h4><p>Moléculas maiores pontuam melhor — por isso a eficiência do ligante.</p></div>
+    <div class="tile frag"><div class="ico">🧫</div><h4>Sem bancada</h4><p>Nenhum ensaio in vitro ou in vivo; os resultados são hipóteses.</p></div>
+  </div>
+  <p class="frag muted" style="margin-top:1.2em">Pendências assumidas: validação por <b>RMSD</b> concluída em apenas um alvo e conferência do ligante de referência da malária.</p>
+
+  <div class="refs">Fontes: Pantsar; Poso (2018); Paggi <i>et al.</i> (2024).</div>
+</section>
+
+<!-- 18 CONCLUSOES -->
+<section class="slide" data-title="Conclusões">
+  <div class="kicker">Conclusões</div>
+  <h2>O que ficou <span class="grad">estabelecido</span></h2>
+  <div class="cols-3" style="margin-top:.9em">
+    <div class="tile frag zoom"><div class="big-num hl">−9,6</div><p>catequina × PNP de <i>S. mansoni</i>: o melhor complexo do estudo</p></div>
+    <div class="tile frag zoom"><div class="big-num hl2">−9,3</div><p>procianidina × NS5 metiltransferase da febre amarela</p></div>
+    <div class="tile frag zoom"><div class="big-num hl3">7 / 8</div><p>alvos em que a molécula do cacau superou o ligante de referência</p></div>
+  </div>
+  <ul style="margin-top:1.1em">
+    <li class="frag">A <b class="hl">catequina</b> reúne a melhor combinação de afinidade, eficiência do ligante e perfil físico-químico.</li>
+    <li class="frag">Um <b>resíduo</b> da cadeia produtiva regional mostrou-se um ponto de partida plausível para triagem.</li>
+  </ul>
+
+  <div class="refs">Fontes: Dados próprios (2026).</div>
+</section>
+
+<!-- 19 PERSPECTIVAS -->
+<section class="slide" data-title="Perspectivas">
+  <div class="kicker">Próximos passos</div>
+  <h2>De hipótese a <span class="grad">evidência</span></h2>
+  <div class="cols-4" style="margin-top:.8em">
+    <div class="tile frag"><div class="ico">🔁</div><h4>Validação</h4><p>Concluir o redocking com RMSD nos oito alvos.</p></div>
+    <div class="tile frag"><div class="ico">🌊</div><h4>Dinâmica molecular</h4><p>Testar a estabilidade dos melhores complexos no tempo.</p></div>
+    <div class="tile frag"><div class="ico">💊</div><h4>ADMET</h4><p>Absorção, distribuição, metabolismo, excreção e toxicidade.</p></div>
+    <div class="tile frag"><div class="ico">🧫</div><h4>Ensaios in vitro</h4><p>Testar a catequina frente às enzimas-alvo.</p></div>
+  </div>
+  <p class="frag" style="margin-top:1.3em; font-size:1.2em">O computador <b class="hl">prioriza</b>. A bancada <b class="hl2">decide</b>.</p>
+</section>
+
+<!-- AGRADECIMENTOS -->
+<section class="slide" data-title="Agradecimentos">
+  <div class="cols w4060">
+    <div>
+      <div class="kicker">Agradecimentos</div>
+      <h2>A quem tornou <span class="grad">isto possível</span></h2>
+      <ul style="margin-top:.6em">
+        <li class="frag">Ao <b>IFRO</b>, Campus Ji-Paraná, e ao curso de Licenciatura em Química.</li>
+        <li class="frag">Ao orientador, <b>Prof. Dr. Rafael Vieira</b>, e à coorientadora, <b>Prof.ª Dra. Kally Alves de Sousa</b>.</li>
+        <li class="frag">À <b>família</b> e aos <b>colegas</b> de curso.</li>
+      </ul>
+    </div>
+    <div class="tile frag" style="border-left:3px solid var(--accent2); background:rgba(124,92,255,.07)">
+      <p style="font-size:1.1em; line-height:1.5">“Agradeço a oportunidade que o IFRO me proporcionou de ir à USP, onde apresentei o início do meu TCC, o qual consegui terminar de escrever ao voltar.”</p>
+      <p class="muted" style="margin-top:.8em; font-size:.9em">— Fernanda Mikaelly Silverio da Silva</p>
+    </div>
+  </div>
+</section>
+
+<!-- 20 OBRIGADA -->
+<section class="slide" data-title="Obrigada">
+  <div style="text-align:center">
+    <div class="kicker">Encerramento</div>
+    <h1>Obrigada! <span class="grad">Vamos às perguntas.</span></h1>
+    <div class="author frag" style="justify-content:center; margin-top:1.6em">
+      <img src="img/fernanda.png" alt="Fernanda Mikaelly Silverio da Silva">
+      <div class="who" style="text-align:left">
+        <b>Fernanda Mikaelly Silverio da Silva</b>
+        <span>Orientador: Prof. Dr. Rafael Vieira · Coorientadora: Prof.ª Dra. Kally Alves de Sousa</span>
+      </div>
+    </div>
+    <p class="muted frag" style="margin-top:1.6em; font-size:.95em">Instituto Federal de Rondônia · Campus Ji-Paraná · Licenciatura em Química · 2026</p>
+  </div>
+</section>
+
+      <div class="deck-progress" id="deck-progress"></div>
+      <div class="deck-hint" id="deck-hint">clique ou use → para avançar</div>
+    </div>
+
+    <div class="deck-bar">
+      <button class="btn btn-ghost btn-sm" id="btn-prev">← Voltar</button>
+      <button class="btn btn-primary btn-sm" id="btn-next">Avançar →</button>
+      <button class="btn btn-ghost btn-sm" id="btn-play">▶ Reproduzir</button>
+      <span class="deck-count" id="deck-count">1 / 27</span>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost btn-sm" id="btn-restart">↺ Início</button>
+      <button class="btn btn-ghost btn-sm" id="btn-full">⛶ Tela cheia</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  TCC · Licenciatura em Química · Instituto Federal de Rondônia, Campus Ji-Paraná · 2026
+</footer>
+
+<script src="assets/js/slides.js"></script>
+</body>
+</html>
