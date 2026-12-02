@@ -158,8 +158,8 @@ footer{ text-align:center; padding: 26px 5% 44px; color: var(--muted); font-size
 .deck-progress{ position: absolute; left: 0; bottom: 0; height: 4px; width: 0;
   background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3)); transition: width .5s ease; z-index: 3; }
 .deck-count{ font-family: var(--mono); font-size: .85rem; color: var(--muted); }
-.refs{ position:absolute; left:6cqw; right:17cqw; bottom:1.5cqw; z-index:2;
-  font-size:.86cqw; line-height:1.35; color:#68738a; letter-spacing:.01em; }
+.refs{ position:absolute; left:6cqw; right:17cqw; bottom:1.1cqw; z-index:2;
+  font-size:1.26cqw; line-height:1.4; color:#99a3b5; letter-spacing:.01em; }
 .refs i{ font-style: italic; }
 .deck-hint{ position:absolute; right: 2cqw; bottom: 1.6cqw; font-size: .9cqw; color: var(--muted); opacity:.7; z-index: 3; }
 .autoplay-ring{ display:inline-block; width:.9em; height:.9em; border-radius:50%; border:2px solid currentColor; border-right-color: transparent; animation: spin 1s linear infinite; }
